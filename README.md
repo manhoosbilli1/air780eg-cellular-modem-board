@@ -1,31 +1,85 @@
 # AIR780EG
 
-AIR780EG cellular modem dev board with MCP73831 LiPo charger
+AIR780E cellular modem dev board with LiPo charging and U.FL antenna
 
 ## At a Glance
 
 - **Status**: Partial / WIP
-- **Board size**: (unknown)
+- **Board size**: 30.23 x 26.95 mm
 - **Layers**: 2
-- **Components**: ?
+- **Components**: 67
 - **Key ICs**:
   - U1: AIR780E
   - U2: MCP73831-2-MC
   - U3: TPS63070RNMR
 
-## Renders
+## Schematic
+
+![Schematic](reports/schematic.png)
+
+Full PDF: [reports/schematic.pdf](reports/schematic.pdf)
+
+## Component Roles
+
+- **AIR780E** (U1) - cellular modem module (4G Cat-1, GNSS); main radio
+- **TPS63070RNMR** (U3) - buck-boost regulator providing the modem's stable supply through LiPo voltage swing
+- **MCP73831-2-MC** (U2) - single-cell LiPo charger
+- **Nano-SIM slot** (CARD1) - NANO-SIM-0500-P SIM tray
+- **U.FL connector** (J1) - external antenna pigtail
+- **USB-C (16-pin)** - power + USB AT-command interface to the modem
+- **DMG3414U** (Q1) - N-channel MOSFET for modem PWRKEY pulse / power enable
+- **ESDA6V1BC6 / ESD5Zxx / H5VUT3UA** (D3, D4, D6) - ESD protection on USB and SIM interfaces
+
+## PCB
 
 ![3D top](reports/board-3d.png)
 
 ![3D bottom](reports/board-3d-back.png)
 
-**PCB top**
+**Top copper**
 
 ![PCB top](reports/pcb-top.svg)
 
-**PCB bottom**
+**Bottom copper**
 
 ![PCB bottom](reports/pcb-bottom.svg)
+
+## Bill of Materials
+
+| Refs | Value | Footprint | Qty | MPN | LCSC |
+|------|-------|-----------|----:|-----|------|
+| C1,C3,C6-C8,C12 | 33pF | PCM_JLCPCB:C_0402 | 6 |  | [C1562](https://www.lcsc.com/product-detail/_C1562.html) |
+| C2,C9,C10,C14 | 100nF | PCM_JLCPCB:C_0402 | 4 |  | [C1525](https://www.lcsc.com/product-detail/_C1525.html) |
+| C4 | 10pF | PCM_JLCPCB:C_0402 | 1 |  | [C32949](https://www.lcsc.com/product-detail/_C32949.html) |
+| C5 | 100uF | PCM_JLCPCB:C_CASE-B-3528-21(mm) | 1 |  | [C148107](https://www.lcsc.com/product-detail/_C148107.html) |
+| C11,C15,C16,C18-C25 | 1uF | PCM_JLCPCB:C_0402 | 11 |  | [C52923](https://www.lcsc.com/product-detail/_C52923.html) |
+| C13,C26 | 47uF | PCM_JLCPCB:C_0805 | 2 |  | [C16780](https://www.lcsc.com/product-detail/_C16780.html) |
+| C27 | 4.7uF | PCM_JLCPCB:C_0402 | 1 |  | [C23733](https://www.lcsc.com/product-detail/_C23733.html) |
+| CARD1 | NANO-SIM-0500-P | NANO_SIM-0500-P:SIM-SMD_NANO-SIM-0500A-P | 1 |  |  |
+| D1,D2,D8 | Red | PCM_JLCPCB:D_0603 | 3 |  | [C2286](https://www.lcsc.com/product-detail/_C2286.html) |
+| D3 | ESDA6V1BC6 | Package_TO_SOT_SMD:SOT-23-6 | 1 |  |  |
+| D4 | ESD5Zxx | Diode_SMD:D_SOD-523 | 1 |  |  |
+| D5 | B5819W | PCM_JLCPCB:D_SOD-123 | 1 |  | [C64885](https://www.lcsc.com/product-detail/_C64885.html) |
+| D6 | H5VUT3UA | PCM_JLCPCB:SOT-363_L2.1-W1.3-P0.65-LS2.2-BL | 1 |  | [C20615830](https://www.lcsc.com/product-detail/_C20615830.html) |
+| J1 | U.FL | PCM_JLCPCB:IPEX-SMD_BWIPX-1-001E | 1 |  | [C5137195](https://www.lcsc.com/product-detail/_C5137195.html) |
+| J2 | Connector, USB-TYPE-C-16P | PCM_JLCPCB:TYPE-C-SMD_HX-TYPE-C-16PIN | 1 |  | [C2927039](https://www.lcsc.com/product-detail/_C2927039.html) |
+| L1 | 1.5uH | Inductor_SMD:L_Coilcraft_XAL4020-XXX | 1 |  |  |
+| Q1 | DMG3414U | Package_TO_SOT_SMD:SOT-23 | 1 |  |  |
+| R1,R2,R13 | 1kΩ | PCM_JLCPCB:R_0402 | 3 |  | [C11702](https://www.lcsc.com/product-detail/_C11702.html) |
+| R3,R6,R11,R14 | 10kΩ | PCM_JLCPCB:R_0402 | 4 |  | [C25744](https://www.lcsc.com/product-detail/_C25744.html) |
+| R4,R5 | 5.1kΩ | PCM_JLCPCB:R_0402 | 2 |  | [C25905](https://www.lcsc.com/product-detail/_C25905.html) |
+| R7-R10 | 22Ω | PCM_JLCPCB:R_0402 | 4 |  | [C25092](https://www.lcsc.com/product-detail/_C25092.html) |
+| R12,R19,R20 | 100kΩ | PCM_JLCPCB:R_0402 | 3 |  | [C25741](https://www.lcsc.com/product-detail/_C25741.html) |
+| R15 | 150kΩ | PCM_JLCPCB:R_0402 | 1 |  | [C25755](https://www.lcsc.com/product-detail/_C25755.html) |
+| R16 | 24kΩ | PCM_JLCPCB:R_0402 | 1 |  | [C25769](https://www.lcsc.com/product-detail/_C25769.html) |
+| R17 | 200kΩ | PCM_JLCPCB:R_0402 | 1 |  | [C25764](https://www.lcsc.com/product-detail/_C25764.html) |
+| S1,S2 | Tactile Button, 160gf | PCM_JLCPCB:SW_TS-1088-AR02016 | 2 |  | [C318884](https://www.lcsc.com/product-detail/_C318884.html), [C720477](https://www.lcsc.com/product-detail/_C720477.html) |
+| TP1-TP5 | TestPoint | TestPoint:TestPoint_Pad_1.0x1.0mm | 5 |  |  |
+| U1 | AIR780E | AIR780E:LGA-109_L17.7-W15.8-AIR780E | 1 |  |  |
+| U2 | MCP73831-2-MC | Package_DFN_QFN:DFN-8-1EP_3x2mm_P0.5mm_EP1.7x1.4mm | 1 |  |  |
+| U3 | TPS63070RNMR | TPS63070RNMR:VREG_TPS63070RNMR | 1 |  |  |
+
+_9 of 30 line items don't have an LCSC code in the schematic - search [LCSC](https://www.lcsc.com/) or [JLC parts search](https://jlcsearch.tscircuit.com/) by MPN or footprint when sourcing._
 
 ## Files
 
@@ -36,10 +90,6 @@ AIR780EG cellular modem dev board with MCP73831 LiPo charger
 - `reports/bom.csv` - bill of materials
 - `reports/pcb-top.svg`, `reports/pcb-bottom.svg` - copper artwork
 - `reports/board-stats.json` - KiCad-generated board statistics
-
-## Notes
-
-Has redundant copies AIR780EG_active, AIR780EG_active2 - use this as canonical
 
 ---
 
