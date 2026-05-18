@@ -1,0 +1,104 @@
+{
+  "metadata": {
+    "date": "2026-05-18T04:18:39",
+    "generator": "KiCad 10.0.1",
+    "project": "AIR780EG",
+    "board_name": "AIR780EG"
+  },
+  "board": {
+    "has_outline": true,
+    "width": "30.2260 mm",
+    "height": "26.9494 mm",
+    "area": "814.573 mm²",
+    "front_component_density": "58.04",
+    "back_component_density": "49.99",
+    "front_copper_area": "152.625 mm²",
+    "back_copper_area": "79.139 mm²",
+    "min_track_clearance": "2147.4836 mm",
+    "min_track_width": "2147.4836 mm",
+    "min_drill_diameter": "0.3000 mm",
+    "board_thickness": "1.6000 mm",
+    "front_footprint_area": "472.802 mm²",
+    "back_footprint_area": "407.208 mm²",
+    "front_footprint_density": "58.04",
+    "back_footprint_density": "49.99"
+  },
+  "pads": {
+    "through_hole": 8,
+    "smd": 288,
+    "connector": 0,
+    "npth": 2,
+    "castellated": 0,
+    "press_fit": 0
+  },
+  "vias": {
+    "through": 0,
+    "blind": 0,
+    "buried": 0,
+    "micro": 0
+  },
+  "components": {
+    "tht": {
+      "front": 0,
+      "back": 1,
+      "total": 1
+    },
+    "smd": {
+      "front": 25,
+      "back": 15,
+      "total": 40
+    },
+    "unspecified": {
+      "front": 18,
+      "back": 8,
+      "total": 26
+    },
+    "total": {
+      "front": 43,
+      "back": 24,
+      "total": 67
+    }
+  },
+  "drill_holes": [
+    {
+      "count": 4,
+      "shape": "Round",
+      "x_size": "0.3000 mm",
+      "y_size": "0.3000 mm",
+      "plated": true,
+      "source": "Pad",
+      "start_layer": "F.Cu",
+      "stop_layer": "B.Cu"
+    },
+    {
+      "count": 2,
+      "shape": "Round",
+      "x_size": "0.6000 mm",
+      "y_size": "0.6000 mm",
+      "plated": false,
+      "source": "Pad",
+      "start_layer": "F.Cu",
+      "stop_layer": "B.Cu"
+    },
+    {
+      "count": 2,
+      "shape": "Slot",
+      "x_size": "0.5000 mm",
+      "y_size": "1.3000 mm",
+      "plated": true,
+      "source": "Pad",
+      "start_layer": "F.Cu",
+      "stop_layer": "B.Cu"
+    },
+    {
+      "count": 2,
+      "shape": "Slot",
+      "x_size": "0.5000 mm",
+      "y_size": "1.6000 mm",
+      "plated": true,
+      "source": "Pad",
+      "start_layer": "F.Cu",
+      "stop_layer": "B.Cu"
+    }
+  ]
+}

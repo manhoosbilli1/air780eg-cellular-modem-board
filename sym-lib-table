@@ -1,0 +1,7 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "air780e")(type "KiCad")(uri "${KIPRJMOD}/lib/AIR780E/air780e.kicad_sym")(options "")(descr ""))
+  (lib (name "nano-sim-0500-p")(type "KiCad")(uri "${KIPRJMOD}/lib/NANO_SIM-0500-P/nano-sim-0500-p.kicad_sym")(options "")(descr ""))
+  (lib (name "TPS63070RNMR")(type "KiCad")(uri "${KIPRJMOD}/lib/TPS63070RNMR/TPS63070RNMR.kicad_sym")(options "")(descr ""))
+  (lib (name "WE-MAPI_3020HT")(type "KiCad")(uri "${KIPRJMOD}/lib/74438336015HT/WE-MAPI_3020HT.kicad_sym")(options "")(descr ""))
+)
